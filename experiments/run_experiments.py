@@ -16,12 +16,12 @@ def main():
     base: list[str] = []
 
     # Core experiments
-    run([py, "coverage_rates.py", "--out", os.path.join(args.outdir, "coverage_summary.csv")] + base)
+    run([py, "coverage_rates.py", "--out", os.path.join(args.outdir, "coverage_summary.csv.gz")] + base)
     run([py, "qq_plot.py", "--out", os.path.join(args.outdir, "qq_plot_ci.png")] + base)
     run([py, "1d_intervals.py", "--out", os.path.join(args.outdir, "intervals_1d.png")] + base)
-    run([py, "variable_importance.py", "--out", os.path.join(args.outdir, "vi_results.csv")] + base)
-    run([py, "mse_comparison.py", "--out", os.path.join(args.outdir, "mse_curves.csv")] + base)
-    run([py, "matchups.py", "--out", os.path.join(args.outdir, "matchups.csv")] + base)
+    run([py, "variable_importance.py", "--out", os.path.join(args.outdir, "vi_results.csv.gz")] + base)
+    run([py, "mse_comparison.py", "--out", os.path.join(args.outdir, "mse_curves.csv.gz")] + base)
+    run([py, "matchups.py", "--out", os.path.join(args.outdir, "matchups.csv.gz")] + base)
     
     # Additional experiments (with error handling)
     try:
@@ -35,13 +35,13 @@ def main():
         print("feature_interval_plots.py skipped:", e)
     
     try:
-        run([py, "obesity_inferable_mse.py", "--out", os.path.join(args.outdir, "obesity_mse_results.csv")] + base)
+        run([py, "obesity_inferable_mse.py", "--out", os.path.join(args.outdir, "obesity_mse_results.csv.gz")] + base)
     except Exception as e:
         print("obesity_inferable_mse.py skipped:", e)
     
     # Optional experiments (with error handling)
     try:
-        run([py, "optuna_mse.py", "--out", os.path.join(args.outdir, "optuna_ebm.csv")] + base)
+        run([py, "optuna_mse.py", "--out", os.path.join(args.outdir, "optuna_ebm.csv.gz")] + base)
     except Exception as e:
         print("Optuna run skipped:", e)
 

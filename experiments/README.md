@@ -16,7 +16,7 @@ aistats2025/
 │   ├── variable_importance.py         # Variable importance tests
 │   ├── optuna_mse.py                  # Hyperparameter optimization
 │   ├── matchups.py                    # Model comparison script
-│   ├── matchups.csv                   # Model comparison results
+│   ├── matchups.csv.gz                   # Model comparison results
 │   ├── 1d/                            # 1D experiments
 │   │   ├── data/                      # Data files and results
 │   │   └── plots/                     # Generated plots
@@ -114,6 +114,6 @@ python experiments/matchups.py
 - **Key Features**: Multi-objective optimization, cross-validation
 
 ### 7. Model Matchups
-- **File**: `experiments/matchups.py` + `experiments/matchups.csv`
+- **File**: `experiments/matchups.py` + `experiments/matchups.csv.gz`
 - **Purpose**: Compare InferableEBM against various standard methods
 - **Key Features**: Multi-dataset benchmarking, uncertainty quantification advantages

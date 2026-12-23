@@ -433,8 +433,8 @@ def main():
         action="store_true",
         help="Apply the prediction-interval calibration factor to confidence and reproduction intervals",
     )
-    ap.add_argument("--out", type=str, default="coverage.csv")
-    ap.add_argument("--out-summary", dest='out_summary', type=str, default="coverage_summary.csv")
+    ap.add_argument("--out", type=str, default="coverage.csv.gz")
+    ap.add_argument("--out-summary", dest='out_summary', type=str, default="coverage_summary.csv.gz")
     ap.add_argument(
         "--plot",
         type=str,

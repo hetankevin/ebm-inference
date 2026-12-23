@@ -5,6 +5,8 @@ import json
 import os
 import sys
 import zipfile
+import gzip
+import io
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
@@ -101,14 +103,24 @@ def download_file(url: str, dest: Path) -> Path:
     import urllib.request
 
     print(f"Downloading {url} -> {dest}")
-    urllib.request.urlretrieve(url, dest)
+    if dest.suffix != ".gz":
+        urllib.request.urlretrieve(url, dest)
+        return dest
+    with urllib.request.urlopen(url) as response:
+        payload = response.read()
+    # Kaggle may return a ZIP archive even for a single dataset.
+    if zipfile.is_zipfile(io.BytesIO(payload)):
+        with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+            (member,) = [n for n in archive.namelist() if n.lower().endswith(".csv")]
+            payload = archive.read(member)
+    dest.write_bytes(gzip.compress(payload))
     return dest
 
 
 def load_wine_quality() -> Dataset:
     frames = []
     for url in WINE_URLS:
-        local = download_file(url, CACHE_DIR / Path(url).name)
+        local = download_file(url, CACHE_DIR / (Path(url).name + ".gz"))
         df = pd.read_csv(local, sep=";")
         frames.append(df)
     data = pd.concat(frames, axis=0).reset_index(drop=True)
@@ -118,7 +130,7 @@ def load_wine_quality() -> Dataset:
 
 
 def load_obesity() -> Dataset:
-    local = download_file(OBESITY_URL, CACHE_DIR / "ObesityData.csv")
+    local = download_file(OBESITY_URL, CACHE_DIR / "ObesityData.csv.gz")
     df = pd.read_csv(local, encoding="latin-1")
     # Use weight (continuous) as target
     y = df.pop("Weight")
@@ -129,12 +141,12 @@ def load_obesity() -> Dataset:
 
 def load_air_quality() -> Dataset:
     zip_path = download_file(AIR_QUALITY_URL, CACHE_DIR / "AirQualityUCI.zip")
-    csv_path = CACHE_DIR / "AirQualityUCI.csv"
+    csv_path = CACHE_DIR / "AirQualityUCI.csv.gz"
     if not csv_path.exists():
         with zipfile.ZipFile(zip_path) as zf:
             with zf.open("AirQualityUCI.csv") as zfile:
                 content = zfile.read()
-                csv_path.write_bytes(content)
+                csv_path.write_bytes(gzip.compress(content))
     df = pd.read_csv(csv_path, sep=";", decimal=",", na_values=[-500], encoding="latin-1", engine="python")
     df = df.drop(columns=[col for col in df.columns if col.strip() == ""])  # drop empty column
     y = df.pop("CO(GT)")

@@ -67,7 +67,7 @@ def load_obesity(csv_path: Path) -> tuple[pd.DataFrame, pd.Series]:
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__)
     # Data/split
-    p.add_argument("--data-path", type=Path, default=_ROOT / "data" / "uci" / "ObesityData.csv")
+    p.add_argument("--data-path", type=Path, default=_ROOT / "data" / "uci" / "ObesityData.csv.gz")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--test-size", type=float, default=0.2)
 

@@ -32,7 +32,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", type=int, default=200)
     ap.add_argument("--reps", type=int, default=5)
-    ap.add_argument("--out", type=str, default="matchups.csv")
+    ap.add_argument("--out", type=str, default="matchups.csv.gz")
     args = ap.parse_args()
 
     rng = np.random.default_rng(0)
